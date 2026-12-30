@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripWise - Smart Travel Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>✈ TripWise</h1>
+    <nav id="nav">
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="search">Search</button>
+      <button data-view="trips">Saved Trips</button>
+      <button data-view="itinerary">Itinerary</button>
+    </nav>
+  </aside>
+
+  <div class="page">
+    <header>
+      <form id="searchForm" novalidate>
+        <input id="searchInput" placeholder="Search a city, e.g. Paris" aria-label="City name">
+        <button id="searchButton">Search</button>
+      </form>
+      <div>
+        <span id="selected">No destination selected</span>
+        <button id="refreshButton" class="light">Refresh</button>
+        <span id="loading" hidden>⏳ Loading...</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="view">
+        <div id="results"></div>
+        <div id="info" class="card"><p>Search for a city to start planning.</p></div>
+        <h2>Weather</h2>
+        <div id="weather" class="card"><p>No weather to show yet.</p></div>
+        <div id="forecast"></div>
+
+        <h2>Currency converter</h2>
+        <div class="card">
+          <form id="currencyForm" class="fields" novalidate>
+            <label>Amount <input id="amount" type="number" step="any" value="1000"></label>
+            <label>From <select id="from"></select></label>
+            <label>To <select id="to"></select></label>
+            <button id="convertButton">Convert</button>
+          </form>
+          <div id="currencyResult"><p>Enter an amount and press Convert.</p></div>
+        </div>
+      </section>
+
+      <section id="trips" class="view" hidden>
+        <h2>Saved trips</h2>
+        <form id="tripForm" class="card fields" novalidate>
+          <label>Trip name <input id="tripName"></label>
+          <label>Start date <input id="startDate" type="date"></label>
+          <label>End date <input id="endDate" type="date"></label>
+          <label>Budget (INR) <input id="budget" type="number" min="1"></label>
+          <label>Notes <input id="tripNotes"></label>
+          <button id="tripButton">Save trip</button>
+          <button type="button" id="cancelTrip" class="light">Clear</button>
+          <p id="tripError" class="error"></p>
+        </form>
+        <div id="tripList" class="grid"></div>
+      </section>
+
+      <section id="itinerary" class="view" hidden>
+        <h2 id="itineraryTitle">Itinerary</h2>
+        <div id="summary" class="card"></div>
+        <div class="fields">
+          <label>Date <input id="filterDate" type="date"></label>
+          <label>Category <select id="filterCategory"><option value="">All categories</option></select></label>
+          <button id="clearFilters" class="light">Clear filters</button>
+          <button id="addButton">+ Add activity</button>
+        </div>
+        <div id="activityList"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog">
+    <form id="activityForm" class="fields" novalidate>
+      <h2 id="dialogTitle">Add activity</h2>
+      <label>Title <input name="title"></label>
+      <label>Location <input name="location"></label>
+      <label>Date <input name="date" type="date"></label>
+      <label>Start time <input name="start" type="time"></label>
+      <label>End time <input name="end" type="time"></label>
+      <label>Category <select name="category" id="category"></select></label>
+      <label>Estimated cost (INR) <input name="cost" type="number" min="0" value="0"></label>
+      <label>Notes <textarea name="notes"></textarea></label>
+      <p id="activityError" class="error"></p>
+      <button>Save activity</button>
+      <button type="button" id="closeDialog" class="light">Cancel</button>
+    </form>
+  </dialog>
+
+  <div id="toast" hidden></div>
+  <p class="credit">Weather and city data by Open-Meteo. Exchange rates by Frankfurter.</p>
+  <script src="script.js"></script>
+</body>
+</html>
