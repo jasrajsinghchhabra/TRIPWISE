@@ -36,6 +36,18 @@ TripWise aims to simplify this process by providing a unified platform where use
 - 💾 **Local Storage** — Preserve saved trip information across browser sessions.
 - 📱 **Responsive Interface** — Designed for desktop and mobile devices.
 
+## 🚀 Advanced Features
+
+- Dynamic weather updates and destination search.
+- Live currency conversion using external APIs.
+- Interactive itinerary management (CRUD operations).
+- Automatic itinerary sorting and filtering.
+- Budget analytics with category-wise expense tracking.
+- Daily average expense calculation.
+- Persistent data storage using LocalStorage.
+- API error handling and retry mechanism.
+- Responsive design for multiple devices.
+
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
